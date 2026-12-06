@@ -1,0 +1,29 @@
+# Keeps the free Supabase project awake: a free project pauses after about a week with no activity.
+# This sends one tiny request twice a week. It reads the project address from supabase-config.js.
+name: Keep Supabase awake
+on:
+  schedule:
+    - cron: '17 3 * * 1,4'     # Monday and Thursday, 03:17 UTC
+  workflow_dispatch:           # also lets you run it by hand: Actions tab -> Keep Supabase awake -> Run workflow
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wake the project
+        run: |
+          python3 - <<'PY' > /tmp/sb.env
+          import re
+          s = open('supabase-config.js', encoding='utf-8').read()
+          url = re.search(r'SUPABASE_URL\s*=\s*["\']([^"\']+)["\']', s).group(1).rstrip('/')
+          key = re.search(r'SUPABASE_ANON_KEY\s*=\s*["\']([^"\']+)["\']', s).group(1)
+          print(f'SB_URL={url}')
+          print(f'SB_KEY={key}')
+          PY
+          . /tmp/sb.env
+          echo "Pinging $SB_URL"
+          curl --fail --silent --show-error --max-time 30 -X POST "$SB_URL/rest/v1/rpc/ping" \
+            -H "apikey: $SB_KEY" -H "Content-Type: application/json" -d '{}'
+          echo
