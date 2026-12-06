@@ -1,7 +1,7 @@
 // Our Daily Bread service worker: keeps a saved copy of the app so it opens (and stays on the same
 // page) even with no internet. Online, the newest files from GitHub are used first.
 // Supabase (sign-in and data sync) is never cached or touched.
-var VER = 'odbc-v4';
+var VER = 'odbc-v5';
 var SCOPE = self.registration.scope;
 var SHELL = [SCOPE, SCOPE + 'index.html', SCOPE + 'supabase-config.js', SCOPE + 'supabase-sync.js', SCOPE + 'manifest.webmanifest',
   SCOPE + 'icons/icon-180.png', SCOPE + 'icons/icon-192.png', SCOPE + 'icons/icon-512.png'];
@@ -9,6 +9,7 @@ var LIBS = [
   'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js',
   'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',
   'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',
+  'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',
   'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&display=swap'
 ];
 var CDN = /^https:\/\/(cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
